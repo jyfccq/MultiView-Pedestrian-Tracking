@@ -1,0 +1,26 @@
+project:
+  name: "multiview-v2"
+  title: "Multi-View Pedestrian Annotation Tool"
+
+cameras:
+  count: 7
+  heights: [2045, 2108, 2072, 2002, 2000, 2000, 2000]
+
+paths:
+  data_root: "../Terrace video数据集文件"
+  video_dir: "../Terrace video数据集文件"
+  top_image: "../Terrace video数据集文件/t4.png"
+  parameter_file: "../cankaochengxu3/labelImg/resources/parameter.txt"
+  rcnn_results: "../cankaochengxu3/labelImg/Terrace_ms_5000.txt"
+  mask_dir: "../cankaochengxu3/labelImg/masks"
+  output_dir: "../Terrace video数据集文件/modified"
+
+video:
+  fps: 37.5
+  frame_step: 10
+  # Optional separate interpreter for CUDA. If absent, use the GUI environment.
+  detector_python: ""
+  share_gui_packages: false
+
+output:
+  save_format: "xml"  # "xml", "txt", or "both"

@@ -1,0 +1,107 @@
+# Multi-dataset configuration for multiview-v2
+# Each dataset defines its own paths, camera count, and data format.
+
+datasets:
+  Terrace:
+    name: "Terrace"
+    cameras: 4
+    type: video
+    video_dir: "../Terrace video数据集文件"
+    image_dir: "../Terrace video数据集文件/modified"
+    image_ext: ".bmp"
+    frame_digits: 0
+    frame_step: 1
+    top_image: "../Terrace video数据集文件/t4.png"
+    param_format: terrace
+    param_file: "../cankaochengxu3/labelImg/resources/parameter.txt"
+    detection_format: terrace
+    detection_file: "../cankaochengxu3/labelImg/Terrace_ms_5000.txt"
+    # Legacy Terrace detections use 1-based frame numbers. BMP and YOLO are 0-based.
+    mask_frame_offset: -1
+    yolo_detection_file: "../yolo_results/yolo_terrace.txt"
+    detection_sources:
+      - label: "Mask R-CNN"
+        kind: "mask"
+      - label: "YOLO 640"
+        kind: "yolo"
+        file: "../yolo_results/yolo_terrace.txt"
+      - label: "YOLO 1280"
+        kind: "yolo"
+        file: "../yolo_results_1280/yolo_terrace.txt"
+    output_dir: "../Terrace video数据集文件/modified"
+    frame_scale: 2.0
+    top_scale: 30.0
+    top_shift: 250
+
+  Wildtrack:
+    name: "Wildtrack"
+    cameras: 7
+    type: image_folder
+    zip_file: "../../URP2/Wildtrack/Wildtrack_dataset.zip"
+    image_dir: "../../URP2/Wildtrack/Wildtrack_dataset/Image_subsets"
+    image_ext: ".png"
+    frame_digits: 8
+    frame_step: 5
+    top_image: "../../URP2/Wildtrack/tops.jpg"
+    param_format: opencv_xml
+    extrinsic_dir: "../../URP2/Wildtrack/Wildtrack_dataset/calibrations/extrinsic"
+    # The released Wildtrack images are already undistorted.
+    intrinsic_dir: "../../URP2/Wildtrack/Wildtrack_dataset/calibrations/intrinsic_zero"
+    detection_format: terrace
+    detection_file: "../../URP2/Wildtrack/ms_wildtrack2.txt"
+    annotation_dir: "../../URP2/Wildtrack/Wildtrack_dataset/annotations_positions"
+    evaluation_frames: 400  # 0, 5, ..., 1995. No GT for frame 2000.
+    yolo26_eval:
+      640: "../YOLO26s检测评估_20261227/640/yolo_wildtrack.txt"
+      1280: "../YOLO26s检测评估_20261227/1280/yolo_wildtrack.txt"
+    yolo_detection_file: "../yolo_results/yolo_wildtrack.txt"
+    detection_sources:
+      - label: "Mask R-CNN"
+        kind: "mask"
+      - label: "YOLO 640"
+        kind: "yolo"
+        file: "../yolo_results/yolo_wildtrack.txt"
+      - label: "YOLO 1280"
+        kind: "yolo"
+        file: "../yolo_results_1280/yolo_wildtrack.txt"
+    output_dir: "../../URP2/Wildtrack/output"
+    frame_scale: 1.0
+    # Camera remap: detection cam order vs image folder order
+    # Folders C1-C7 = CVLab1, CVLab2, CVLab3, CVLab4, IDIAP1, IDIAP2, IDIAP3
+    # Detection cams = CVLab1, CVLab2, CVLab3, IDIAP1, IDIAP2, CVLab4, IDIAP3
+    # So: canvas 3→folder5(IDIAP2), canvas4→folder3(CVLab4), canvas5→folder4(IDIAP1)
+    # Remap detection camera IDs → canvas: det_cam_3→C6, det_cam_4→C4, det_cam_5→C5
+    detection_remap: [0, 1, 2, 5, 3, 4, 6]
+    # tops.jpg has 5 cm per pixel and the world origin at (450, 450).
+    top_scale: 5.0
+    top_shift: 450
+
+  MultiviewX:
+    name: "MultiviewX"
+    cameras: 6
+    type: image_folder
+    image_dir: "../../URP2/MultiviewX/Image_subsets"
+    image_ext: ".png"
+    frame_digits: 4
+    frame_step: 1
+    param_format: opencv_xml
+    extrinsic_dir: "../../URP2/MultiviewX/calibrations/extrinsic"
+    intrinsic_dir: "../../URP2/MultiviewX/calibrations/intrinsic"
+    detection_format: multiviewx_json
+    annotation_dir: "../../URP2/MultiviewX/annotations_positions"
+    evaluation_frames: 400  # 0, 1, ..., 399
+    yolo26_eval:
+      640: "../YOLO26s检测评估_20261227/640/yolo_multiviewx.txt"
+      1280: "../YOLO26s检测评估_20261227/1280/yolo_multiviewx.txt"
+    yolo_detection_file: "../yolo_results/yolo_multiviewx.txt"
+    detection_sources:
+      - label: "数据集标注 (GT)"
+        kind: "mask"
+      - label: "YOLO 640"
+        kind: "yolo"
+        file: "../yolo_results/yolo_multiviewx.txt"
+      - label: "YOLO 1280"
+        kind: "yolo"
+        file: "../yolo_results_1280/yolo_multiviewx.txt"
+    output_dir: "../../URP2/MultiviewX/output"
+    frame_scale: 1.0

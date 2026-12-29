@@ -1,0 +1,10 @@
+
+QDialog#videoDetector QLineEdit, QDialog#videoDetector QDoubleSpinBox {
+    border: 1px solid #34445d; border-radius: 6px; background: #101928;
+    color: #dbe8fc; min-height: 22px; padding: 5px 8px; font-size: 13px;
+}
+QDialog#videoDetector QDoubleSpinBox:focus {border-color: #79b5ff;}
+QDialog#videoDetector QProgressBar {background: #29374e; border: none; border-radius: 3px;}
+QDialog#videoDetector QProgressBar::chunk {background: #68adff; border-radius: 3px;}
+QDialog#videoDetector QPushButton#segment {padding: 3px 13px;}
+QDialog#videoDetector QPushButton#export {padding: 7px 16px;}

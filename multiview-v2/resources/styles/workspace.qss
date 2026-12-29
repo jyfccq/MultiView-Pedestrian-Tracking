@@ -1,0 +1,97 @@
+/* Applied to the main workspace only. Secondary windows keep their own themes. */
+QWidget#workspace {background:#0b111c;}
+QWidget#workspace QWidget {
+    font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+    font-size:14px; color:#e3ebfa;
+}
+QWidget#workspace QLabel {background:transparent; border:none;}
+QWidget#workspace QLabel#muted {color:#a8b9cf;font-size:13px;}
+QWidget#workspace QLabel#title {color:#f4f7fd;font-size:20px;font-weight:700;}
+QWidget#workspace QLabel#section {color:#eef4ff;font-size:15px;font-weight:600;}
+QWidget#workspace QLabel#brand {background:#326de0;border-radius:10px;}
+QWidget#workspace QLabel#empty {color:#8496b0; font-size:13px;background:#101a2a;border-radius:6px;}
+QWidget#workspace QLabel#count {
+    background:#223657; color:#9bc9ff; min-width:15px; padding:2px 5px; font-weight:600;
+    font-size:12px; border-radius:6px;
+}
+QWidget#workspace QFrame#mainHeader {background:#121d2f; border-bottom:1px solid #28364c;}
+QWidget#workspace QFrame#filters {background:#101a2a; border-bottom:1px solid #25324a;}
+QWidget#workspace QFrame#divider {background:#304059;border:none;}
+QWidget#workspace QFrame#panel {background:#151f30; border:1px solid #2a3951; border-radius:11px;}
+QWidget#workspace QMenuBar {background:transparent; padding:0;}
+QWidget#workspace QMenuBar::item {background:transparent; color:#b5c6dc;padding:7px 11px;border-radius:6px;}
+QWidget#workspace QMenuBar::item:selected {background:#233551;color:#ffffff;}
+QWidget#workspace QMenu {background:#19273d; border:1px solid #384a66;padding:5px;}
+QWidget#workspace QMenu::item {padding:7px 32px 7px 22px;border-radius:5px;}
+QWidget#workspace QMenu::item:selected {background:#295797;}
+QWidget#workspace QPushButton, QWidget#workspace QToolButton, QWidget#workspace QLineEdit,
+QWidget#workspace QComboBox {
+    border:1px solid #35465f; border-radius:7px; background:#1b293f;
+    padding:4px 10px; min-height:24px; color:#dce7f8;
+}
+QWidget#workspace QComboBox {padding:4px 11px;background:#18263a; font-weight:500;}
+QWidget#workspace QComboBox::drop-down {width:23px; background:transparent;border:0;}
+QWidget#workspace QComboBox::down-arrow {image:none;}
+QWidget#workspace QComboBox QAbstractItemView {
+    padding:5px; outline:0; border:1px solid #40516d; background:#19263a;
+    selection-background-color:#295795; selection-color:white;
+}
+QWidget#workspace QComboBox QAbstractItemView::item {min-height:30px;}
+QWidget#workspace QPushButton:hover, QWidget#workspace QComboBox:hover,
+QWidget#workspace QToolButton:hover {background:#293e5b;color:white;border-color:#557399;}
+QWidget#workspace QPushButton:pressed {background:#304b72;}
+QWidget#workspace QPushButton:focus, QWidget#workspace QComboBox:focus,
+QWidget#workspace QLineEdit:focus {border-color:#739fe4;}
+QWidget#workspace QToolButton {font-size:14px; font-weight:600; padding:6px 13px;}
+QWidget#workspace QToolButton#film, QWidget#workspace QPushButton#save,
+QWidget#workspace QPushButton#play {background:#3379e6;border-color:#528ff1;color:#ffffff;font-weight:600;}
+QWidget#workspace QToolButton#film:hover, QWidget#workspace QPushButton#save:hover,
+QWidget#workspace QPushButton#play:hover {background:#448afd;}
+QWidget#workspace QToolButton#camera {color:#8debd4;background:#143436;border-color:#265553;}
+QWidget#workspace QToolButton#camera:hover {background:#205151;}
+QWidget#workspace QToolButton#chart {color:#d6c6ff;background:#292941;border-color:#474269;}
+QWidget#workspace QToolButton#chart:hover {background:#393961;}
+QWidget#workspace QPushButton#boxes {color:#c3dafe;border-color:#39567d;background:#1a304f;}
+QWidget#workspace QPushButton#boxes:checked {border-color:#326c65; background:#173f3c; color:#92efd9;}
+QWidget#workspace QPushButton#boxes:hover {border-color:#7cb1f7;}
+QWidget#workspace QPushButton#autoProject {
+    padding:3px 7px; color:#cbe5ff; border:1px solid #3b6297; background:#1b3659;
+    font-size:13px; font-weight:600;
+}
+QWidget#workspace QPushButton#autoProject:hover {background:#29538a;}
+QWidget#workspace QPushButton#autoProject:checked {background:#125251; border-color:#309985; color:#a3fff1;}
+QWidget#workspace QPushButton#autoProject:disabled {background:#1a263a; border-color:#2b374d; color:#8c9ab0;}
+QWidget#workspace QPushButton#view {
+    background:transparent; border-color:transparent; color:#a5bad6; font-weight:600;
+    padding:3px 5px; font-size:13px;
+}
+QWidget#workspace QPushButton#view:checked {background:#18263b; color:#c1d2ea;}
+QWidget#workspace QPushButton#view[focusedCamera="true"],
+QWidget#workspace QPushButton#view[allViews="true"]:checked,
+QWidget#workspace QPushButton#mode:checked {
+    background:#244b7a; color:#edf6ff; border-color:#4d86cf; font-weight:600;
+}
+QWidget#workspace QPushButton#view:hover, QWidget#workspace QPushButton#mode:hover {
+    border-color:#5d8ac1; background:#294365; color:#fff;
+}
+QWidget#workspace QPushButton#iconBtn {padding:4px 8px;}
+QWidget#workspace QPushButton#mode {text-align:left; padding:4px 9px; font-size:13px;}
+QWidget#workspace QPushButton#quiet, QWidget#workspace QPushButton#locate {
+    background:transparent; padding:1px 3px; min-height:22px; border-color:transparent; font-size:13px; color:#93c2ff;
+}
+QWidget#workspace QPushButton#quiet:hover, QWidget#workspace QPushButton#locate:hover {background:#273d5d;}
+QWidget#workspace QListWidget {background:#101a2a; border:none;outline:0;border-radius:6px;padding:3px;}
+QWidget#workspace QListWidget::item {padding:5px; border-radius:4px;}
+QWidget#workspace QListWidget::item:selected {background:#294b76;color:white;}
+QWidget#workspace QGraphicsView {background:#070d16;border:1px solid #27354b;}
+QWidget#workspace QGraphicsView:hover {border-color:#607fa9;}
+QWidget#workspace QWidget#timeline {background:#151f30;border-top:1px solid #2b3950;}
+QWidget#workspace QPushButton#speed {padding:4px;font-size:13px;}
+QWidget#workspace QPushButton#minor {padding:4px 7px;font-size:13px;}
+QWidget#workspace QLabel#position {font-weight:600;color:#c3d0e3;}
+QWidget#workspace QLineEdit {background:#0e1726;padding:4px 7px;font-weight:600;}
+QWidget#workspace QSlider::groove:horizontal {height:5px;border-radius:2px;background:#354862;}
+QWidget#workspace QSlider::sub-page:horizontal {background:#579eff;border-radius:2px;}
+QWidget#workspace QSlider::handle:horizontal {
+    background:white; border:3px solid #599cff; width:10px; margin:-6px 0; border-radius:8px;
+}
