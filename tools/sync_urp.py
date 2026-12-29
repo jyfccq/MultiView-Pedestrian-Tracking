@@ -106,9 +106,12 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def verify_private():
-    """Fail closed if the target changes or GitHub cannot confirm private visibility."""
+def verify_target():
+    """Require a pinned target and an explicit local opt-in for a public repository."""
     expected = git("config", "--local", "--get", "urp.repositoryId")
+    visibility = git("config", "--local", "--default", "private", "--get", "urp.visibility")
+    if visibility not in ("private", "public"):
+        stop("本机仓库可见性设置异常，已停止")
     fetch = git("remote", "get-url", "--all", "origin")
     push = git("remote", "get-url", "--push", "--all", "origin")
     repo = re.fullmatch(r"https://github\.com/([a-zA-Z0-9-]+)/([\w.-]+)\.git", push)
@@ -130,11 +133,12 @@ def verify_private():
             info = json.load(res)
     except (OSError, ValueError):
         stop("无法向 GitHub 核实仓库状态，未推送")
-    if not (str(info.get("id")) == expected and info.get("private") is True
-            and info.get("visibility") == "private" and info.get("default_branch") == "main"
+    if not (str(info.get("id")) == expected and info.get("private") is (visibility == "private")
+            and info.get("visibility") == visibility and info.get("default_branch") == "main"
             and info.get("full_name", "").lower() == (owner + "/" + name).lower()):
-        stop("仓库所有者、编号、私有状态或默认分支已变更，未推送")
-    print("已确认私有仓库", info["full_name"])
+        stop("仓库所有者、编号、可见性或默认分支与配置不符，未推送")
+    print("已确认公开仓库" if visibility == "public" else "已确认私有仓库", info["full_name"])
+    return visibility
 
 
 def main():
@@ -160,7 +164,7 @@ def main():
     if not args.publish:
         print("预览完成，未改动仓库")
         return
-    verify_private()
+    visibility = verify_target()
     git("fetch", "--no-tags", "origin", "main", capture=False)
     remote = git("rev-parse", "FETCH_HEAD")
     if git("merge-base", "HEAD", remote) != remote:
@@ -171,7 +175,10 @@ def main():
     if not updates and not pending:
         print("本地与 GitHub 已一致，无需提交")
         return
-    if input("确认测试并上传这些更改？输入 Y 继续，直接回车退出  ").strip().lower() != "y":
+    if visibility == "public":
+        print("这些文件、提交记录和更新说明将公开，任何人都能查看和下载。")
+    word = "PUBLIC" if visibility == "public" else "Y"
+    if input(f"确认测试并上传？输入 {word} 继续，直接回车退出  ").strip().upper() != word:
         stop("已取消")
     message = input("本次更新说明  ").strip() if updates else ""
     if updates and not message:
@@ -184,7 +191,8 @@ def main():
         if staged != set(updates):
             stop("暂存内容与预览不一致，请检查后重试")
         git("commit", "-m", message, capture=False)
-    verify_private()
+    if verify_target() != visibility:
+        stop("确认后仓库可见性发生变化，未推送")
     git("push", "origin", "main:main", capture=False)
     if git("ls-remote", "origin", "refs/heads/main").split()[0] != git("rev-parse", "HEAD"):
         stop("远端提交与本地不一致，请检查")

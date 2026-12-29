@@ -50,6 +50,6 @@ python -B -m unittest discover -s tests
 
 ## 来源与使用范围
 
-原项目说明记载，标注界面基于旧版 `labelImg_summer.py` 重构。检测使用 Ultralytics 模型，外观提取使用 Intel Open Model Zoo 模型，实验使用 MultiviewX 和 Wildtrack。保留各自来源与许可。此私有仓库用于项目协作与版本记录，未声明整套项目的开源许可。
+原项目说明记载，标注界面基于旧版 `labelImg_summer.py` 重构。检测使用 Ultralytics 模型，外观提取使用 Intel Open Model Zoo 模型，实验使用 MultiviewX 和 Wildtrack。保留各自来源与许可。此仓库公开展示项目代码与版本记录，未声明整套项目的开源许可。
 
 仓库不含数据集、模型权重、本机运行库、私人影像、标注、个人轨迹或缓存。首次克隆得到的是源码与便携配置。
